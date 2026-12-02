@@ -1,0 +1,25 @@
+-- Toggle inline diagnostics
+vim.api.nvim_create_user_command("ToggleDiagnostics",
+function ()
+  vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text})
+end,
+{}
+)
+
+-- Remove trailing whitespace
+vim.api.nvim_create_user_command("RemoveTrailingWhitespace",
+function ()
+  local line_count = vim.api.nvim_buf_line_count(0)
+  local lines = {}
+  for i = 1, line_count do
+    local line = vim.api.nvim_buf_get_lines(0, i - 1, i, false)[1]
+    -- Remove trailing whitespace and empty lines with only whitespace
+    local modified_line = line:match("^(%s*)%s*$") and "" or line:match("^(.*%S)%s*$") or line
+    table.insert(lines, modified_line)
+  end
+  vim.api.nvim_buf_set_lines(0, 0, line_count, false, lines)
+end,
+{}
+)
+
+
