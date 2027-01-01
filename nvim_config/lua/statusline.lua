@@ -92,11 +92,16 @@
 
   local group = vim.api.nvim_create_augroup("Statusline", { clear = true })
 
+-- There's a special case for snack picker input, so that when in code action,
+-- it will not hide the top item in the botttom list of options pane with a useless
+-- statusline.
   vim.api.nvim_create_autocmd({ "WinEnter", "BufEnter" }, {
     group = group,
     desc = "Activate statusline on focus",
     callback = function()
-      vim.opt_local.statusline = "%!v:lua.Statusline.active()"
+      if vim.bo.filetype ~= "snacks_picker_input" then
+        vim.opt_local.statusline = "%!v:lua.Statusline.active()"
+      end
     end,
   })
 
@@ -104,7 +109,11 @@
     group = group,
     desc = "Deactivate statusline when unfocused",
     callback = function()
-      vim.opt_local.statusline = "%!v:lua.Statusline.inactive()"
+      if vim.bo.filetype ~= "snacks_picker_input" then
+        vim.opt_local.statusline = "%!v:lua.Statusline.inactive()"
+      end
     end,
   })
+
+
 

@@ -17,6 +17,9 @@ if snacks_ok then
           keys = {
             ["<a-a>"] = { "opencode_send", mode = { "n", "i" } },
           },
+          wo = {
+          statusline = "",
+          },
         },
       },
     },

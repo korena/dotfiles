@@ -81,6 +81,17 @@ vim.keymap.set("n", "<leader>sb", "<cmd>Telescope buffers<cr>", { desc = "Find s
 vim.keymap.set("n", "<leader>ss", "<cmd>Telescope git_status<cr>", { desc = "Find string under cursor in cwd" })
 vim.keymap.set("n", "<leader>sc", "<cmd>Telescope git commits<cr>", { desc = "Find todos" })
 
+-- debugger keys
+local dap = require("dap")
+
+map("n", "<F5>", dap.continue, { desc = "Debug: start/continue" })
+map("n", "<F9>", dap.toggle_breakpoint, { desc = "Debug: toggle breakpoint" })
+map("n", "<F10>", dap.step_over, { desc = "Debug: step over" })
+map("n", "<F11>", dap.step_into, { desc = "Debug: step into" })
+map("n", "<F12>", dap.step_out, { desc = "Debug: step out" })
+map("n", "<F2>", dap.terminate, { desc = "Debug: step out" })
+map("n", "<F3>", dap.repl.toggle, { desc = "Debug: step out" })
+
 -- LSP keymaps definition -------------------------------------------------------
 -- buffer local mappings
 local opts = { silent = true }
